@@ -6,6 +6,16 @@ so the report and email at the end are complete and exact.
 How entries are written: one line per change, the page or URL, what it was before and
 after, and how it was checked. Words on the site are never changed unless Mohamed says so.
 
+## 2026-11-18
+
+### Website emails now reach the TMASI inboxes (live)
+- Reason they did not: on the GoDaddy hosting (cPanel), Email Routing for tmasi.net was "Local Mail Exchanger". So every email the website sent to an @tmasi.net address was kept on the hosting server and never went to Microsoft 365, where the real TMASI inboxes are. Gmail and healthcareig.com are outside, so they got their copies.
+- Same cause before the new site: the old contact form mailed operation@tmasi.net, and 137 of those messages sit unread in an old mailbox on the hosting server (newest Dec 2025, the newest ones are spam).
+- Fixed: Email Routing for tmasi.net set to "Remote Mail Exchanger" (checked after a reload). Safe: all outside mail to @tmasi.net already goes to Microsoft 365, and nobody has read or sent mail in the old cPanel mailboxes since Sep 2023. Nothing was deleted; the old setting is one click away.
+- Chat, contact and quote forms now all email the same four inboxes: marketing@healthcareig.com, marketing.hcig@gmail.com, adriatic@tmasi.net and operation@tmasi.net (singular, Mohamed's answer). Before, the contact and quote forms mailed Gmail only.
+- Missed: one chat request on 18 Nov (Gmail has it, Mohamed forwards it) and one contact message on 13 Nov from Mama Center (partnership). GoDaddy's own spam filter blocks that message text, then and on the resend today, so it reached nobody; its details went to Mohamed directly.
+- Checked: the new send.php on the server is identical to the reviewed file and answers; one labelled test request sent through the chat path. Backup and one-step rollback in `tmasi-live/mail-fix-2026-11-18/`.
+
 ## 2026-11-12
 
 ### Guest reviews and the Sofia assistance chat (live on tmasi.net)

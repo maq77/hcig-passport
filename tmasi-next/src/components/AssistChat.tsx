@@ -247,7 +247,7 @@ export default function AssistChat() {
       body.append("subject", subject);
       body.append("msg", m);
       // Marks a chat request: the live send.php mails these to marketing@healthcareig.com, marketing.hcig@gmail.com,
-      // adriatic@tmasi.net and operations@tmasi.net (his picks, 2026-11-12).
+      // adriatic@tmasi.net and operation@tmasi.net (his picks, 2026-11-12; operation@ singular since 2026-11-18).
       body.append("assist", "1");
       if (ENDPOINT.startsWith("/")) {
         const res = await fetch(ENDPOINT, { method: "POST", body });
