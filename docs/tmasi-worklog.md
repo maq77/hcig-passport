@@ -6,6 +6,15 @@ so the report and email at the end are complete and exact.
 How entries are written: one line per change, the page or URL, what it was before and
 after, and how it was checked. Words on the site are never changed unless Mohamed says so.
 
+## 2026-11-19
+
+### Chat lead emails: new design, sent from no-reply@tmasi.net (live)
+- The chat email now uses design "C · Lead card", Mohamed's pick from three canvas options (https://claude.ai/artifact/PiDCHqxK5RnAx9sZwVPvYn): "Medical assistance" with the TMASI logo, a generated Red Sea resort terrace image, "New medical assistance request", date and time, "Reply on WhatsApp" and "Call" buttons, a red priority strip, a patient card (initial, name, location, hotel) with every chat answer, and a footer with tmasi.net and the social links. Words approved by Mohamed. Images served from tmasi.net/img/email/.
+- Sender is "TMASI Website" <no-reply@tmasi.net>. GoDaddy's mail relay is already allowed in tmasi.net's SPF record, so with tmasi.net as the return address the email passes SPF for tmasi.net. Mohamed's Gmail tests landed in the Inbox.
+- Fixed on the way: Outlook merged the chat lines ("We removed extra line breaks"); the email now has a text part and an HTML part. Long HTML lines were refused by the relay; both parts are now encoded so no line is too long.
+- Contact and quote forms unchanged (marketing.hcig@gmail.com only).
+- Open: TMASI to mark no-reply@tmasi.net as never block in adriatic@ and operation@; tmasi.net has no DMARC record yet (needs DNS access).
+
 ## 2026-11-18
 
 ### Website emails now reach the TMASI inboxes (live)
