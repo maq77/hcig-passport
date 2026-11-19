@@ -249,12 +249,13 @@ export default function AssistChat() {
       // Marks a chat request: the live send.php mails these to marketing@healthcareig.com, marketing.hcig@gmail.com,
       // adriatic@tmasi.net and operation@tmasi.net (his picks, 2026-11-12; operation@ singular since 2026-11-18).
       body.append("assist", "1");
+      // keepalive: the email request still completes while the phone switches to the WhatsApp app.
       if (ENDPOINT.startsWith("/")) {
-        const res = await fetch(ENDPOINT, { method: "POST", body });
+        const res = await fetch(ENDPOINT, { method: "POST", body, keepalive: true });
         const text = await res.text();
         if (!res.ok || !/success/i.test(text)) throw new Error(text);
       } else {
-        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
+        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body, keepalive: true });
       }
       net.current = "ok";
     } catch {
@@ -270,7 +271,11 @@ export default function AssistChat() {
     msgRef.current = msg;
     timerDone.current = false;
     net.current = "pending";
-    opened.current = false;
+    void post(msg, subject);
+    // 2026-11-19 (his ask): open WhatsApp now, inside the visitor's tap. Opened later (after the sending animation)
+    // browsers block it as a pop-up, iPhone always. WhatsApp itself never lets a site press Send: one tap stays theirs.
+    opened.current = true;
+    window.open(waUrl, "_blank", "noopener");
     patch({ phase: "sending", sendStep: 1, err: "", mailFail: false });
     later(950, () => patch({ sendStep: 2 }));
     later(1900, () => patch({ sendStep: 3 }));
@@ -279,10 +284,10 @@ export default function AssistChat() {
       timerDone.current = true;
       finish();
     });
-    void post(msg, subject);
   };
 
-  // Done screen: open WhatsApp once; the button stays as the fallback for popup blockers.
+  // Done screen: WhatsApp already opened on the Send tap; this only covers a request that skipped it.
+  // The button stays as the fallback for popup blockers.
   useEffect(() => {
     if (s.phase !== "done" || opened.current) return;
     opened.current = true;
