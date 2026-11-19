@@ -8,6 +8,11 @@ after, and how it was checked. Words on the site are never changed unless Mohame
 
 ## 2026-11-19
 
+### Chat opens WhatsApp the moment the visitor taps "Send my request" (live)
+- Before: the chat tried to open WhatsApp only after its 3-second "sending" animation, so phones blocked it as a pop-up (iPhone always) and the visitor had to find the WhatsApp button.
+- Now: WhatsApp opens inside the visitor's tap, with the whole request already written to +382 68 939 565. The visitor taps Send in WhatsApp once; WhatsApp never lets a website send for them. The email request now survives the switch to the WhatsApp app (keepalive).
+- Checked on the live site at phone (390) and desktop (1280) size: WhatsApp opens about half a second after the tap with the message filled in, the email request goes out, the done screen keeps the WhatsApp button as a fallback. Live build v3-live-build-7; backup of the 488 replaced files and a one-step rollback in `tmasi-live/whatsapp-2026-11-19/`.
+
 ### Chat lead emails: new design, sent from no-reply@tmasi.net (live)
 - The chat email now uses design "C · Lead card", Mohamed's pick from three canvas options (https://claude.ai/artifact/PiDCHqxK5RnAx9sZwVPvYn): "Medical assistance" with the TMASI logo, a generated Red Sea resort terrace image, "New medical assistance request", date and time, "Reply on WhatsApp" and "Call" buttons, a red priority strip, a patient card (initial, name, location, hotel) with every chat answer, and a footer with tmasi.net and the social links. Words approved by Mohamed. Images served from tmasi.net/img/email/.
 - Sender is "TMASI Website" <no-reply@tmasi.net>. GoDaddy's mail relay is already allowed in tmasi.net's SPF record, so with tmasi.net as the return address the email passes SPF for tmasi.net. Mohamed's Gmail tests landed in the Inbox.
