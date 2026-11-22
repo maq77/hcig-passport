@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner QR · Log in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.tql-btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s ease,opacity .18s ease;cursor:pointer}
+.tql-btn:hover{transform:translateY(-1px)}
+.tql-btn:active{transform:translateY(0) scale(.98)}
+.tql-btn:disabled{cursor:not-allowed;opacity:.55;transform:none}
+.tql-btn:focus-visible{outline:3px solid rgba(0,154,156,.6);outline-offset:3px}
+.tql-in{transition:border-color .18s ease,box-shadow .18s ease}
+.tql-in:focus{outline:none;border-color:#009A9C !important;box-shadow:0 0 0 4px rgba(0,154,156,.18)}
+@keyframes tqlIn{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes tqlShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes tqlShake2{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes tqlSpin{to{transform:rotate(360deg)}}
+@keyframes tqlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; box-sizing: border-box; width: 100%; min-height: {{L.minH}}; height: {{L.rootH}}; display: flex; align-items: center; justify-content: center; padding: {{L.pad}}; overflow: hidden; background: #0F205C; font-family: Montserrat, system-ui, sans-serif; color: #1C2229">
+  <span aria-hidden="true" style="position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; border: 64px solid rgba(255,255,255,.04); animation: tqlFloat 9s ease-in-out infinite"></span>
+  <span aria-hidden="true" style="position: absolute; left: -120px; bottom: -160px; width: 400px; height: 400px; border-radius: 50%; border: 54px solid rgba(44,211,213,.06); animation: tqlFloat 11s ease-in-out 1s infinite"></span>
+
+  <div style="position: relative; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px; animation: tqlIn 600ms cubic-bezier(.2,.8,.2,1) both">
+      <span style="width: 52px; height: 52px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="TMASI" style="height: 38px; width: auto"></span>
+      <span style="display: flex; flex-direction: column; line-height: 1; color: #FFFFFF"><span style="font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 34px; letter-spacing: .05em">TMASI</span><span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #9FD8D9">PARTNER QR</span></span>
+    </div>
+
+    <form onSubmit="{{submit}}" style="box-sizing: border-box; width: 100%; padding: {{L.cardPad}}; border-radius: 26px; background: #FFFFFF; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 14px; animation: {{cardAnim}}">
+      <label for="tql-pw" style="font-size: 13px; font-weight: 700; color: #0F205C">Password</label>
+      <div style="position: relative">
+        <input id="tql-pw" class="tql-in" type="{{pwType}}" autocomplete="current-password" value="{{s.pw}}" onChange="{{onPw}}" disabled="{{locked}}" aria-invalid="{{invalid}}" aria-describedby="tql-msg" style="box-sizing: border-box; width: 100%; height: 54px; padding: 0 52px 0 16px; border: 1.5px solid {{pwBorder}}; border-radius: 14px; font: 600 16px Montserrat, sans-serif; letter-spacing: .04em; color: #0F205C; background: #FBFAF8">
+        <button type="button" class="tql-btn" onClick="{{toggleShow}}" aria-label="{{showLabel}}" aria-pressed="{{s.show}}" style="position: absolute; right: 6px; top: 6px; width: 42px; height: 42px; border: 0; border-radius: 10px; background: transparent; color: #54606E; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{eyeIcon}}"></path></svg>
+        </button>
+      </div>
+      <p id="tql-msg" role="{{msgRole}}" style="margin: 0; min-height: 18px; font-size: 13px; font-weight: 600; color: {{msgColor}}">{{msg}}</p>
+      <button type="submit" class="tql-btn" disabled="{{btnOff}}" style="height: 54px; border: 0; border-radius: 14px; background: #008486; color: #FFFFFF; font: 700 15px Montserrat, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 14px 26px -14px rgba(0,132,134,.9)">
+        <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #FFFFFF; animation: tqlSpin .8s linear infinite"></span></sc-if>
+        Log in
+      </button>
+    </form>
+    <p style="margin: 0; font-size: 12px; font-weight: 600; color: #9FAED6">tmasi.net/qr</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"preview":{"editor":"enum","options":["idle","wrong","locked"],"default":"idle"},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  state = { pw: '', show: false, busy: false, tries: 0, shake: 0 };
+  timers = [];
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  renderVals() {
+    const s = this.state, phone = this.props.device === 'phone', pv = this.props.preview || 'idle';
+    const tries = Math.max(s.tries, pv === 'wrong' ? 1 : pv === 'locked' ? 5 : 0);
+    const locked = tries >= 5, wrong = tries > 0 && !locked;
+    const L = phone ? { minH: '0', rootH: '844px', pad: '24px 20px', cardPad: '22px' } : { minH: '760px', rootH: 'auto', pad: '48px 24px', cardPad: '28px' };
+    let msg = '', msgColor = '#54606E', msgRole = 'note';
+    if (wrong) { msg = 'Wrong password'; msgColor = '#B42318'; msgRole = 'alert'; }
+    if (locked) { msg = 'Too many tries. Try again in 15 minutes.'; msgColor = '#B42318'; msgRole = 'alert'; }
+    return {
+      s, L, locked, busy: s.busy, msg, msgColor, msgRole,
+      invalid: wrong || locked ? 'true' : 'false',
+      pwType: s.show ? 'text' : 'password',
+      showLabel: s.show ? 'Hide password' : 'Show password',
+      eyeIcon: s.show ? 'M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.3 4.1M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.8 9.8 0 0 0 5.4-1.6' : 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      pwBorder: wrong || locked ? '#D92D20' : '#E2E8F0',
+      btnOff: locked || s.busy || !s.pw,
+      cardAnim: s.shake ? (s.shake % 2 ? 'tqlShake 420ms ease both' : 'tqlShake2 420ms ease both') : 'tqlIn 600ms cubic-bezier(.2,.8,.2,1) 120ms both',
+      onPw: (e) => this.setState({ pw: e.target.value }),
+      toggleShow: () => this.setState({ show: !s.show }),
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (locked || !s.pw) return;
+        this.setState({ busy: true, shake: 0 });
+        this.timers.push(setTimeout(() => this.setState({ busy: false, tries: this.state.tries + 1, shake: this.state.shake + 1, pw: '' }), 800));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

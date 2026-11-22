@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner QR · B. Partner Wallet</title>
+<script src="./support.js"></script>
+<script src="/_blob/65ad00ffe9ef544839a792c5095bf75e"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#007A7C}a:hover{color:#0F205C}
+.tqb-btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background-color .18s ease;cursor:pointer}
+.tqb-btn:hover{transform:translateY(-1px)}
+.tqb-btn:active{transform:translateY(0) scale(.98)}
+.tqb-btn:focus-visible,.tqb-tab:focus-visible,.tqb-face:focus-visible{outline:3px solid rgba(0,154,156,.55);outline-offset:3px}
+.tqb-tab{transition:background-color .2s ease,color .2s ease;cursor:pointer}
+.tqb-in{transition:border-color .18s ease,box-shadow .18s ease}
+.tqb-in:focus{outline:none;border-color:#009A9C !important;box-shadow:0 0 0 4px rgba(0,154,156,.16)}
+.tqb-way:focus-within{box-shadow:0 0 0 3px rgba(0,154,156,.4)}
+.tqb-card{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.tqb-card:hover{transform:translateY(-3px)}
+.tqb-flip{transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+@keyframes tqDot{0%{opacity:0;transform:scale(.1)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes tqEye{0%{opacity:0;transform:scale(.35) rotate(-90deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes tqEyeIn{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes tqLogo{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes tqScan{0%{top:-14%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes tqRise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes tqShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes tqGhostScan{0%{top:4%}50%{top:88%}100%{top:4%}}
+@keyframes tqType{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes tqPulse{0%{box-shadow:0 0 0 0 rgba(0,154,156,.35)}100%{box-shadow:0 0 0 14px rgba(0,154,156,0)}}
+@keyframes tqSlot{0%{opacity:0;transform:translateY(-46px);clip-path:inset(0 0 100% 0)}60%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes tqSlotGlow{0%{left:-30%}100%{left:100%}}
+@keyframes tqSpin{to{transform:rotate(360deg)}}
+@keyframes tqGrow{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes tqToast{0%{opacity:0;transform:translate(-50%,10px)}100%{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; box-sizing: border-box; width: 100%; min-height: {{L.minH}}; height: {{L.rootH}}; display: flex; flex-direction: column; overflow: {{L.rootOverflow}}; background: #F5F3EF; color: #1C2229; font-family: Montserrat, system-ui, sans-serif">
+
+  <header style="display: flex; align-items: center; gap: 20px; padding: {{L.headPad}}; background: #0F205C; color: #FFFFFF; flex-shrink: 0">
+    <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="TMASI" style="height: 30px; width: auto"></span>
+      <span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 26px; letter-spacing: .05em">TMASI</span><span style="font-size: 11px; font-weight: 600; letter-spacing: .12em; color: #9FD8D9">PARTNER QR</span></span>
+    </div>
+    <nav aria-label="Main" style="display: {{L.topNav}}; gap: 4px; padding: 4px; margin: 0 auto; border-radius: 999px; background: rgba(255,255,255,.08)">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" class="tqb-tab" onClick="{{t.go}}" aria-current="{{t.cur}}" style="padding: 10px 20px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font: 700 13px Montserrat, sans-serif">{{t.label}}</button>
+      </sc-for>
+    </nav>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #009A9C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 700 14px Montserrat, sans-serif">M</span>
+      <button type="button" class="tqb-btn" onClick="{{logout}}" aria-label="Log out" style="display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; background: transparent; color: #FFFFFF; font: 600 13px Montserrat, sans-serif">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.logout}}"></path></svg>
+        <span style="display: {{L.logoutText}}">Log out</span>
+      </button>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow-y: {{L.mainOverflow}}; box-sizing: border-box; width: 100%; max-width: 1400px; margin: 0 auto; padding: {{L.mainPad}}">
+
+    <sc-if value="{{v.generate}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="tqb-new" style="background: #FFFFFF; border-radius: 26px; padding: {{L.cardPad}}; box-shadow: 0 1px 2px rgba(15,32,92,.05), 0 18px 40px -28px rgba(15,32,92,.35); display: grid; grid-template-columns: {{L.creatorCols}}; gap: {{L.creatorGap}}; align-items: start">
+
+        <div style="min-width: 0">
+          <h1 id="tqb-new" style="margin: 0 0 4px; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 34px; letter-spacing: .02em; color: #0F205C; line-height: 1">New partner</h1>
+          <p style="margin: 0 0 18px; font-size: 13px; color: #54606E">tmasi.net/p/{{codeShown}}</p>
+          <div style="display: grid; grid-template-columns: {{L.fieldCols}}; gap: 14px">
+            <div>
+              <label for="tqb-name" style="display: block; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Partner name</label>
+              <input id="tqb-name" class="tqb-in" type="text" autocomplete="off" value="{{s.name}}" onChange="{{onName}}" style="box-sizing: border-box; width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid {{nameBorder}}; border-radius: 14px; font: 500 15px Montserrat, sans-serif; background: #FBFAF8">
+            </div>
+            <div>
+              <label for="tqb-code" style="display: block; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Partner code</label>
+              <input id="tqb-code" class="tqb-in" type="text" autocomplete="off" value="{{s.code}}" placeholder="{{next}}" onChange="{{onCode}}" style="box-sizing: border-box; width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid {{codeBorder}}; border-radius: 14px; font: 700 15px Montserrat, sans-serif; letter-spacing: .06em; color: #0F205C; background: #FBFAF8; text-transform: uppercase">
+            </div>
+          </div>
+          <p role="{{hintRole}}" style="margin: 8px 0 0; font-size: 12px; font-weight: 600; color: {{hintColor}}">{{hint}}</p>
+
+          <fieldset style="border: 0; padding: 0; margin: 16px 0 0; min-width: 0">
+            <legend style="padding: 0; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Opens</legend>
+            <div style="display: grid; grid-template-columns: {{L.wayCols}}; gap: 6px; padding: 4px; background: #F1EEE8; border-radius: 14px">
+              <label class="tqb-way" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; border-radius: 10px; background: {{wayWa.pill}}; color: {{wayWa.pillFg}}; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: {{wayWa.shadow}}; text-align: center">
+                <input type="radio" name="tqb-way" checked="{{wayWa.on}}" onChange="{{pickWa}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.msg}}"></path></svg>TMASI Balkan WhatsApp</label>
+              <label class="tqb-way" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; border-radius: 10px; background: {{wayWeb.pill}}; color: {{wayWeb.pillFg}}; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: {{wayWeb.shadow}}; text-align: center">
+                <input type="radio" name="tqb-way" checked="{{wayWeb.on}}" onChange="{{pickWeb}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.globe}}"></path></svg>tmasi.net website</label>
+            </div>
+          </fieldset>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px">
+            <div>
+              <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #0F205C">Colour</p>
+              <div style="display: flex; gap: 8px">
+                <sc-for list="{{inks}}" as="k" hint-placeholder-count="3">
+                  <button type="button" class="tqb-btn" aria-label="{{k.label}}" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="width: 36px; height: 36px; border-radius: 50%; border: 3px solid {{k.ring}}; background: {{k.hex}}; padding: 0; box-shadow: 0 0 0 1px #E2DED6"></button>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #0F205C">Shape</p>
+              <div style="display: flex; padding: 3px; background: #F1EEE8; border-radius: 12px">
+                <sc-for list="{{shapes}}" as="h" hint-placeholder-count="3">
+                  <button type="button" class="tqb-btn" aria-pressed="{{h.on}}" onClick="{{h.pick}}" style="min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: {{h.bg}}; color: {{h.fg}}; font: 700 12px Montserrat, sans-serif; box-shadow: {{h.shadow}}">{{h.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="tqb-btn" onClick="{{generate}}" disabled="{{busy}}" style="margin-top: 22px; width: 100%; height: 54px; border: 0; border-radius: 14px; background: #008486; color: #FFFFFF; font: 700 15px Montserrat, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 24px -14px rgba(0,132,134,.9)">
+            <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 17px; height: 17px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #FFFFFF; animation: tqSpin .8s linear infinite"></span></sc-if>
+            <sc-if value="{{notBusy}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.qr}}"></path></svg></sc-if>
+            Generate QR / link
+          </button>
+        </div>
+
+        <div aria-label="QR" role="region" style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px; border-radius: 22px; background: #FBFAF8; border: 1px solid #EFEBE4">
+          <div style="align-self: stretch; display: flex; align-items: center; gap: 8px; min-height: 30px">
+            <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: #0F205C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{stageTitle}}</span>
+            <sc-if value="{{cur}}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 10px; border-radius: 999px; background: #E8F6F6; color: #00676A; font-size: 12px; font-weight: 800; letter-spacing: .06em">{{cur.code}}</span></sc-if>
+          </div>
+          <div style="position: relative; width: 100%; max-width: {{L.qrMax}}; aspect-ratio: 1 / 1">
+            <sc-if value="{{pv.idle}}" hint-placeholder-val="{{ true }}">
+              <div style="position: absolute; inset: 0; border: 2px dashed #DCD6CC; border-radius: 24px; background: repeating-linear-gradient(45deg, #FFFFFF 0 12px, #F8F6F2 12px 24px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; box-sizing: border-box">
+                <img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="width: 56px; height: auto; opacity: .9">
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #54606E; max-width: 210px">Your partner's QR appears here 🚀</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{pv.loading}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: linear-gradient(110deg, #EFECE6 30%, #FBFAF8 50%, #EFECE6 70%); background-size: 200% 100%; animation: tqShimmer 1.1s linear infinite">
+                <div style="position: absolute; left: 10%; top: 10%; width: 22%; height: 22%; border: 9px solid #E4DFD6; box-sizing: border-box"></div>
+                <div style="position: absolute; right: 10%; top: 10%; width: 22%; height: 22%; border: 9px solid #E4DFD6; box-sizing: border-box"></div>
+                <div style="position: absolute; left: 10%; bottom: 10%; width: 22%; height: 22%; border: 9px solid #E4DFD6; box-sizing: border-box"></div>
+                <div aria-hidden="true" style="position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: #009A9C; box-shadow: 0 0 18px 4px rgba(0,154,156,.45); animation: tqGhostScan 1.4s ease-in-out infinite"></div>
+                <p role="status" style="position: absolute; left: 0; right: 0; bottom: 6%; margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: #00676A">Building your QR</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{pv.ready}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; background: #FFFFFF; border-radius: 24px; box-shadow: inset 0 0 0 1px #E8E4DC, 0 26px 50px -32px rgba(15,32,92,.45)">
+                <div role="img" aria-label="QR code for {{path}}" style="position: absolute; inset: 9%">
+                  <sc-for list="{{qr.dots}}" as="d" hint-placeholder-count="0">
+                    <div style="position: absolute; left: {{d.x}}%; top: {{d.y}}%; width: {{qr.ds}}%; height: {{qr.ds}}%; border-radius: {{qr.rad}}; background: {{qr.ink}}; animation: tqDot 440ms cubic-bezier(.2,.8,.2,1) {{d.delay}}ms both"></div>
+                  </sc-for>
+                  <sc-for list="{{qr.eyes}}" as="e" hint-placeholder-count="3">
+                    <div style="position: absolute; left: {{e.x}}%; top: {{e.y}}%; width: {{qr.es}}%; height: {{qr.es}}%; animation: tqEye 560ms cubic-bezier(.2,.8,.2,1) {{e.delay}}ms both">
+                      <div style="position: absolute; inset: 0; background: {{qr.ink}}"></div>
+                      <div style="position: absolute; inset: 14.2857%; background: #FFFFFF"></div>
+                      <div style="position: absolute; inset: 28.5714%; background: {{qr.eyeInk}}; animation: tqEyeIn 420ms cubic-bezier(.34,1.56,.64,1) {{e.delay2}}ms both"></div>
+                    </div>
+                  </sc-for>
+                  <div style="position: absolute; left: {{qr.lp}}%; top: {{qr.lp}}%; width: {{qr.ls}}%; height: {{qr.ls}}%; box-sizing: border-box; padding: 1.2%; background: #FFFFFF; border-radius: 24%; display: flex; align-items: center; justify-content: center; animation: tqLogo 600ms cubic-bezier(.34,1.56,.64,1) 900ms both"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 86%; width: auto"></div>
+                  <div aria-hidden="true" style="position: absolute; left: -6%; right: -6%; height: 12%; pointer-events: none; background: linear-gradient(180deg, rgba(0,154,156,0), rgba(0,154,156,.22) 70%, rgba(0,154,156,.85)); border-bottom: 2px solid #009A9C; animation: tqScan 800ms ease-in-out 1080ms both"></div>
+                </div>
+                <span style="position: absolute; top: 12px; right: 12px; padding: 5px 11px; border-radius: 999px; background: #0F205C; color: #FFFFFF; font-size: 12px; font-weight: 700; animation: tqRise 420ms cubic-bezier(.2,.8,.2,1) 1500ms both">Ready 🎉</span>
+              </div>
+            </sc-if>
+          </div>
+          <sc-if value="{{pv.ready}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border: 1px solid #E8E4DC; border-radius: 12px; background: #FFFFFF; animation: tqRise 420ms cubic-bezier(.2,.8,.2,1) 1560ms both">
+                <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: #0F205C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{path}}</span>
+                <button type="button" class="tqb-btn" onClick="{{copy}}" style="padding: 8px 12px; border: 0; border-radius: 9px; background: {{copyBg}}; color: #FFFFFF; font: 700 12px Montserrat, sans-serif; flex-shrink: 0">{{copyLabel}}</button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; animation: tqRise 420ms cubic-bezier(.2,.8,.2,1) 1640ms both">
+                <button type="button" class="tqb-btn" onClick="{{dlPng}}" style="padding: 9px 2px; border: 1px solid #E8E4DC; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 12px Montserrat, sans-serif">PNG</button>
+                <button type="button" class="tqb-btn" onClick="{{dlSvg}}" style="padding: 9px 2px; border: 1px solid #E8E4DC; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 12px Montserrat, sans-serif">SVG</button>
+                <a href="Print-Kit.dc.html" class="tqb-btn" style="padding: 9px 2px; border: 1px solid #E8E4DC; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 12px Montserrat, sans-serif; text-align: center; text-decoration: none">Print card</a>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div aria-label="What the client sees" role="region" style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="width: {{L.phoneW}}; height: {{L.phoneH}}; box-sizing: border-box; border-radius: 40px; border: 9px solid #0E1525; background: #0E1525; box-shadow: 0 28px 56px -30px rgba(8,17,51,.6); overflow: hidden; position: relative">
+            <sc-if value="{{pv.idle}}" hint-placeholder-val="{{ true }}">
+              <div style="position: absolute; inset: 0; border-radius: 31px; background: linear-gradient(180deg, #F5F3EF, #EAE6DE); display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="width: 42px; opacity: .35"></div>
+            </sc-if>
+            <sc-if value="{{pv.loading}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; border-radius: 31px; background: linear-gradient(110deg, #EFECE6 30%, #FBFAF8 50%, #EFECE6 70%); background-size: 200% 100%; animation: tqShimmer 1.1s linear infinite"></div>
+            </sc-if>
+            <sc-if value="{{pv.wa}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; border-radius: 31px; overflow: hidden; display: flex; flex-direction: column; background: #EFEAE2">
+                <div style="display: flex; align-items: center; gap: 9px; padding: 30px 11px 9px; background: #008069; color: #FFFFFF">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+                  <span style="width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 24px; width: auto"></span>
+                  <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700">+382 68 939 565</span><span style="font-size: 10px; opacity: .85">WhatsApp</span></span>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: center; padding: 12px"><span style="align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: #FFFFFF; color: #54606E; font-size: 10px; font-weight: 600; box-shadow: 0 1px 1px rgba(0,0,0,.08)">Today</span></div>
+                <div style="display: flex; align-items: flex-end; gap: 7px; padding: 8px 7px 16px">
+                  <div style="flex: 1; background: #FFFFFF; border-radius: 18px; padding: 9px 12px; font-size: 12px; line-height: 1.45; color: #111B21; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: tqRise 360ms ease 1200ms both">
+                    <span style="display: block; font-weight: 600; animation: tqType 900ms steps(32, end) 1450ms both">TMASI MEDICAL ASSISTANCE REQUEST</span>
+                    <span style="display: block; font-weight: 600; animation: tqType 420ms steps(9, end) 2400ms both">REF: {{curCode}}</span>
+                  </div>
+                  <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #00A884; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; animation: tqPulse 1.4s ease-out 2800ms 2"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"></path></svg></span>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{pv.web}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; border-radius: 31px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+                <div style="padding: 30px 10px 7px; background: #F1F4F7"><div style="display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px; background: #FFFFFF; font-size: 11px; font-weight: 600; color: #1C2229"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#54606E" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>tmasi.net</div></div>
+                <div style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0"><img src="/_blob/11267bcf90ae4d1e9c033708272d0563" alt="TMASI" style="height: 22px; width: auto; display: block"></div>
+                <div style="flex: 1; padding: 18px 14px; background: linear-gradient(180deg, #FFFFFF, #EEF7F7); animation: tqRise 420ms ease 1200ms both">
+                  <p style="margin: 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 26px; line-height: 1.02; color: #0F205C">Your <span style="color: #009A9C">Trusted</span> Partner in Global Medical, Travel, and Tourism Assistance.</p>
+                </div>
+                <div style="position: absolute; right: 10px; bottom: 16px; display: flex; align-items: flex-end; gap: 7px; animation: tqRise 420ms ease 1800ms both">
+                  <span style="max-width: 130px; padding: 8px 10px; border-radius: 13px 13px 4px 13px; background: #FFFFFF; font-size: 10px; font-weight: 600; color: #0F205C; box-shadow: 0 8px 20px -10px rgba(15,32,92,.45)">I’m Sofia. I can help you right now.</span>
+                  <img src="/_blob/d20e94d18c91abc75e095cdcb02fda85" alt="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 6px 14px -6px rgba(15,32,92,.5)">
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="text-align: center; max-width: 260px">
+            <p style="margin: 0; font-size: 13px; font-weight: 700; color: #0F205C">What the client sees</p>
+            <p style="margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: #54606E">{{seeLine}}</p>
+          </div>
+        </div>
+      </section>
+
+      <div aria-hidden="true" style="position: relative; height: 12px; margin: 26px 8px 0; border-radius: 999px; background: #1C2229; box-shadow: inset 0 3px 6px rgba(0,0,0,.5); overflow: hidden">
+        <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; top: 4px; width: 30%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(0,154,156,0), #2CD3D5, rgba(0,154,156,0)); animation: tqSlotGlow .9s linear infinite"></span>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 4px 14px">
+        <h2 style="margin: 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 26px; color: #0F205C">Partners · {{cardCount}}</h2>
+        <label for="tqb-q" style="position: relative; display: flex; align-items: center; margin-left: auto; flex: 0 1 300px; min-width: 200px">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search partners</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7683" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 13px"><path d="{{ic.search}}"></path></svg>
+          <input id="tqb-q" class="tqb-in" type="search" value="{{s.q}}" onChange="{{onQ}}" style="box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px 0 38px; border: 1.5px solid #E2DED6; border-radius: 999px; font: 500 14px Montserrat, sans-serif; background: #FFFFFF">
+        </label>
+      </div>
+
+      <div style="display: grid; grid-template-columns: {{L.cardCols}}; gap: 18px">
+        <sc-for list="{{cards}}" as="p" hint-placeholder-count="3">
+          <div class="tqb-card" style="perspective: 1400px; height: 430px; animation: {{p.enter}}">
+            <div class="tqb-flip" style="position: relative; width: 100%; height: 100%; transform: {{p.rot}}">
+
+              <button type="button" class="tqb-face" onClick="{{p.flip}}" aria-label="Show QR for {{p.name}}" style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 0; border-radius: 24px; padding: 22px; box-sizing: border-box; background: {{p.bg}}; color: #FFFFFF; text-align: left; display: flex; flex-direction: column; cursor: pointer; overflow: hidden; font-family: Montserrat, sans-serif; box-shadow: 0 24px 44px -28px rgba(8,17,51,.8)">
+                <span aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 28px solid rgba(255,255,255,.05)"></span>
+                <span style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+                  <span style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 32px; width: auto"></span>
+                  <span style="padding: 5px 11px; border-radius: 999px; background: {{p.chipBg}}; color: {{p.chipFg}}; font-size: 11px; font-weight: 800; letter-spacing: .06em">{{p.status}}</span>
+                </span>
+                <span style="margin-top: 26px; font-size: 19px; font-weight: 700; line-height: 1.25">{{p.name}}</span>
+                <span style="margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #9FD8D9">PARTNER CODE</span>
+                <span style="font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 72px; line-height: .95; letter-spacing: .04em">{{p.code}}</span>
+                <span style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); width: 100%">
+                  <span><span style="display: block; font-size: 20px; font-weight: 800">{{p.scans}}</span><span style="font-size: 11px; color: #C9D3EA">Scans</span></span>
+                  <span><span style="display: block; font-size: 20px; font-weight: 800">{{p.cases}}</span><span style="font-size: 11px; color: #C9D3EA">Cases</span></span>
+                  <span><span style="display: block; font-size: 20px; font-weight: 800">{{p.treated}}</span><span style="font-size: 11px; color: #C9D3EA">Treated</span></span>
+                </span>
+                <span style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #9FD8D9">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.qr}}"></path></svg>QR</span>
+              </button>
+
+              <div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg); border-radius: 24px; background: #FFFFFF; box-shadow: 0 24px 44px -28px rgba(8,17,51,.6); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span style="padding: 4px 10px; border-radius: 999px; background: #E8F6F6; color: #00676A; font-size: 12px; font-weight: 800; letter-spacing: .06em">{{p.code}}</span>
+                  <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: #0F205C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+                  <button type="button" class="tqb-btn" onClick="{{p.toggle}}" style="height: 34px; padding: 0 10px; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; color: #54606E; font: 600 12px Montserrat, sans-serif">{{p.toggleLabel}}</button>
+                  <button type="button" class="tqb-btn" onClick="{{p.unflip}}" aria-label="Back to card" style="width: 34px; height: 34px; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; color: #54606E; display: flex; align-items: center; justify-content: center; padding: 0">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.x}}"></path></svg>
+                  </button>
+                </div>
+                <div role="group" aria-label="Opens" style="display: flex; padding: 3px; background: #F1F4F7; border-radius: 999px">
+                  <button type="button" class="tqb-btn" aria-pressed="{{wayWa.on}}" onClick="{{pickWa}}" style="flex: 1; padding: 7px 8px; border: 0; border-radius: 999px; background: {{wayWa.miniBg}}; color: {{wayWa.miniFg}}; font: 700 12px Montserrat, sans-serif">WhatsApp</button>
+                  <button type="button" class="tqb-btn" aria-pressed="{{wayWeb.on}}" onClick="{{pickWeb}}" style="flex: 1; padding: 7px 8px; border: 0; border-radius: 999px; background: {{wayWeb.miniBg}}; color: {{wayWeb.miniFg}}; font: 700 12px Montserrat, sans-serif">Website</button>
+                </div>
+                <div style="position: relative; width: 100%; max-width: 236px; aspect-ratio: 1 / 1; align-self: center">
+                  <sc-if value="{{p.qr}}" hint-placeholder-val="{{ false }}">
+                    <div role="img" aria-label="QR code for {{p.path}}" style="position: absolute; inset: 6%">
+                      <sc-for list="{{p.qr.dots}}" as="d" hint-placeholder-count="0">
+                        <div style="position: absolute; left: {{d.x}}%; top: {{d.y}}%; width: {{p.qr.ds}}%; height: {{p.qr.ds}}%; border-radius: {{p.qr.rad}}; background: {{p.qr.ink}}; animation: tqDot 440ms cubic-bezier(.2,.8,.2,1) {{d.delay}}ms both"></div>
+                      </sc-for>
+                      <sc-for list="{{p.qr.eyes}}" as="e" hint-placeholder-count="3">
+                        <div style="position: absolute; left: {{e.x}}%; top: {{e.y}}%; width: {{p.qr.es}}%; height: {{p.qr.es}}%; animation: tqEye 560ms cubic-bezier(.2,.8,.2,1) {{e.delay}}ms both">
+                          <div style="position: absolute; inset: 0; background: {{p.qr.ink}}"></div>
+                          <div style="position: absolute; inset: 14.2857%; background: #FFFFFF"></div>
+                          <div style="position: absolute; inset: 28.5714%; background: {{p.qr.eyeInk}}; animation: tqEyeIn 420ms cubic-bezier(.34,1.56,.64,1) {{e.delay2}}ms both"></div>
+                        </div>
+                      </sc-for>
+                      <div style="position: absolute; left: {{p.qr.lp}}%; top: {{p.qr.lp}}%; width: {{p.qr.ls}}%; height: {{p.qr.ls}}%; box-sizing: border-box; padding: 1.2%; background: #FFFFFF; border-radius: 24%; display: flex; align-items: center; justify-content: center; animation: tqLogo 600ms cubic-bezier(.34,1.56,.64,1) 1100ms both"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 86%; width: auto"></div>
+                      <div aria-hidden="true" style="position: absolute; left: -6%; right: -6%; height: 12%; pointer-events: none; background: linear-gradient(180deg, rgba(0,154,156,0), rgba(0,154,156,.22) 70%, rgba(0,154,156,.85)); border-bottom: 2px solid #009A9C; animation: tqScan 800ms ease-in-out 1280ms both"></div>
+                    </div>
+                  </sc-if>
+                </div>
+                <p style="margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: #0F205C; animation: tqRise 400ms ease 1500ms both">{{p.path}} <span style="color: {{p.noteColor}}">· {{p.note}}</span></p>
+                <div style="margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; animation: tqRise 400ms ease 1600ms both">
+                  <button type="button" class="tqb-btn" onClick="{{p.copy}}" style="padding: 9px 2px; border: 0; border-radius: 10px; background: #0F205C; color: #FFFFFF; font: 700 11px Montserrat, sans-serif">Copy link</button>
+                  <button type="button" class="tqb-btn" onClick="{{p.png}}" style="padding: 9px 2px; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 11px Montserrat, sans-serif">PNG</button>
+                  <button type="button" class="tqb-btn" onClick="{{p.svg}}" style="padding: 9px 2px; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 11px Montserrat, sans-serif">SVG</button>
+                  <a href="Print-Kit.dc.html" class="tqb-btn" style="padding: 9px 2px; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; color: #0F205C; font: 700 11px Montserrat, sans-serif; text-align: center; text-decoration: none">Print card</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{v.overview}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h1 style="margin: 0; flex: 1; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 38px; color: #0F205C; line-height: 1">Overview</h1>
+          <span style="padding: 9px 14px; border: 1px solid #E2DED6; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 700; color: #54606E">Last 30 days</span>
+          <button type="button" class="tqb-btn" onClick="{{goNew}}" style="display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: #008486; color: #FFFFFF; font: 700 13px Montserrat, sans-serif">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>New QR
+          </button>
+        </div>
+        <div style="display: grid; grid-template-columns: {{L.kpiCols}}; gap: 14px">
+          <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+            <div style="background: #FFFFFF; border: 1px solid #ECE8E1; border-radius: 16px; padding: 16px 18px; animation: tqRise 420ms cubic-bezier(.2,.8,.2,1) {{k.delay}}ms both">
+              <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #54606E"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{k.dot}}"></span>{{k.label}}</p>
+              <p style="margin: 8px 0 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 42px; line-height: 1; color: #0F205C">{{k.value}}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: {{L.ovCols}}; gap: 16px">
+          <div style="background: #FFFFFF; border: 1px solid #ECE8E1; border-radius: 16px; padding: 18px 20px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 16px">
+              <p style="margin: 0; flex: 1; font-size: 14px; font-weight: 700; color: #0F205C">Scans per day</p>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #54606E"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0F205C"></span>WhatsApp</span>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #54606E"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2CB5B7"></span>Website</span>
+            </div>
+            <div role="img" aria-label="Scans per day, WhatsApp and website, last 30 days" style="display: flex; align-items: flex-end; gap: 4px; height: 200px">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+                <div style="flex: 1; height: {{b.h}}%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; transform-origin: bottom; animation: tqGrow 520ms cubic-bezier(.2,.8,.2,1) {{b.delay}}ms both">
+                  <span style="display: block; height: {{b.web}}%; border-radius: 3px 3px 1px 1px; background: #2CB5B7"></span>
+                  <span style="display: block; height: {{b.wa}}%; border-radius: 1px; background: #0F205C"></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; font-weight: 600; color: #6B7683"><span>30 days ago</span><span>Today</span></div>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #ECE8E1; border-radius: 16px; padding: 18px 20px">
+            <p style="margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #0F205C">Latest activity</p>
+            <sc-for list="{{feed}}" as="f" hint-placeholder-count="5">
+              <div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #F3F0EA">
+                <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; background: {{f.bg}}; color: {{f.fg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{f.icon}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 700; color: #0F205C">{{f.title}}</span><span style="font-size: 12px; color: #6B7683">{{f.sub}}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #ECE8E1; border-radius: 16px; overflow-x: auto">
+          <p style="margin: 0; padding: 16px 20px 6px; font-size: 14px; font-weight: 700; color: #0F205C">Partner ranking</p>
+          <table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="text-align: left; color: #54606E; font-size: 12px"><th style="padding: 10px 20px; font-weight: 700">#</th><th style="padding: 10px 8px; font-weight: 700">Partner</th><th style="padding: 10px 8px; font-weight: 700">WhatsApp scans</th><th style="padding: 10px 8px; font-weight: 700">Website scans</th><th style="padding: 10px 8px; font-weight: 700">Cases</th><th style="padding: 10px 8px; font-weight: 700">Treated</th><th style="padding: 10px 20px; font-weight: 700">Scan to case</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rank}}" as="r" hint-placeholder-count="3">
+                <tr style="border-top: 1px solid #F0EDE7">
+                  <td style="padding: 12px 20px; font-weight: 800; color: #9AA4B2">{{r.pos}}</td>
+                  <td style="padding: 12px 8px"><span style="font-weight: 700; color: #0F205C">{{r.name}}</span> <span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #E8F6F6; color: #00676A; font-size: 11px; font-weight: 800">{{r.code}}</span></td>
+                  <td style="padding: 12px 8px; font-weight: 600">{{r.wa}}</td>
+                  <td style="padding: 12px 8px; font-weight: 600">{{r.web}}</td>
+                  <td style="padding: 12px 8px; font-weight: 800; color: #0F205C">{{r.cases}}</td>
+                  <td style="padding: 12px 8px; font-weight: 600">{{r.treated}}</td>
+                  <td style="padding: 12px 20px"><span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 90px; height: 6px; border-radius: 6px; background: #F1EEE8; overflow: hidden"><span style="display: block; height: 100%; width: {{r.convW}}%; background: #009A9C"></span></span><span style="font-weight: 700; color: #54606E">{{r.conv}}</span></span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{v.cases}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h1 style="margin: 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 38px; color: #0F205C; line-height: 1">Cases</h1>
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: grid; grid-template-columns: {{L.pasteCols}}; gap: 12px; align-items: end">
+          <div>
+            <label for="tqb-paste" style="display: block; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Paste a WhatsApp message</label>
+            <textarea id="tqb-paste" class="tqb-in" rows="2" value="{{s.paste}}" onChange="{{onPaste}}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: 500 13px/1.5 Montserrat, sans-serif; resize: vertical; background: #FBFAF8"></textarea>
+          </div>
+          <div><label for="tqb-cn" style="display: block; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Client name</label><input id="tqb-cn" class="tqb-in" type="text" value="{{s.cName}}" onChange="{{onCName}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: 500 13px Montserrat, sans-serif; background: #FBFAF8"></div>
+          <div><label for="tqb-cp" style="display: block; font-size: 12px; font-weight: 700; color: #0F205C; margin-bottom: 7px">Phone</label><input id="tqb-cp" class="tqb-in" type="tel" value="{{s.cPhone}}" onChange="{{onCPhone}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: 500 13px Montserrat, sans-serif; background: #FBFAF8"></div>
+          <button type="button" class="tqb-btn" onClick="{{saveCase}}" style="height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #008486; color: #FFFFFF; font: 700 13px Montserrat, sans-serif; white-space: nowrap">Save case</button>
+        </div>
+        <sc-if value="{{refP}}" hint-placeholder-val="{{ false }}"><p style="margin: -6px 0 0; font-size: 13px; font-weight: 700; color: #17663F">Partner found: {{refP.code}} · {{refP.name}}</p></sc-if>
+        <sc-if value="{{noRef}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: -6px">
+            <span style="font-size: 12px; font-weight: 700; color: #8A5A00">No REF code: pick from recent scans</span>
+            <sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
+              <button type="button" class="tqb-btn" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="padding: 7px 12px; border: 1.5px solid {{r.border}}; border-radius: 999px; background: {{r.bg}}; font: 600 12px Montserrat, sans-serif; color: #1C2229">{{r.code}} · {{r.dev}} · {{r.t}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
+          <sc-for list="{{columns}}" as="col" hint-placeholder-count="7">
+            <div style="flex: 0 0 {{L.colW}}; background: #EDEAE4; border-radius: 18px; padding: 10px; box-sizing: border-box">
+              <p style="margin: 4px 6px 10px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #0F205C; letter-spacing: .04em"><span>{{col.name}}</span><span style="color: #6B7683">{{col.count}}</span></p>
+              <sc-for list="{{col.items}}" as="c" hint-placeholder-count="1">
+                <div style="background: #FFFFFF; border-radius: 14px; padding: 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(15,32,92,.06)">
+                  <p style="margin: 0; display: flex; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; color: #6B7683"><span>{{c.id}}</span><span style="color: {{c.pFg}}">{{c.partnerLabel}}</span></p>
+                  <p style="margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: #0F205C">{{c.name}}</p>
+                  <p style="margin: 0 0 8px; font-size: 11px; color: #6B7683">{{c.source}} · {{c.date}}</p>
+                  <label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="{{c.sel}}">Stage</label>
+                  <select id="{{c.sel}}" class="tqb-in" value="{{c.stage}}" onChange="{{c.setStage}}" style="width: 100%; height: 32px; padding: 0 6px; border: 1.5px solid #E2E8F0; border-radius: 8px; font: 700 11px Montserrat, sans-serif; color: #0F205C; background: #FBFAF8">
+                    <sc-for list="{{stages}}" as="st" hint-placeholder-count="7"><option value="{{st}}">{{st}}</option></sc-for>
+                  </select>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{v.settings}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
+        <h1 style="margin: 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 38px; color: #0F205C; line-height: 1">Settings</h1>
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div><label for="tqb-num" style="display: block; font-size: 13px; font-weight: 700; color: #0F205C; margin-bottom: 8px">TMASI Balkan WhatsApp</label><input id="tqb-num" class="tqb-in" type="tel" value="+382 68 939 565" readonly style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 14px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: 600 14px Montserrat, sans-serif; background: #FBFAF8"></div>
+          <div><p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #0F205C">WhatsApp message</p><div style="padding: 12px 14px; border-radius: 12px; background: #FBFAF8; border: 1.5px solid #E2E8F0; font-size: 13px; font-weight: 600; line-height: 1.6">TMASI MEDICAL ASSISTANCE REQUEST<br>REF: P001</div></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <button type="button" class="tqb-btn" onClick="{{exportCsv}}" style="padding: 11px 16px; border: 0; border-radius: 12px; background: #0F205C; color: #FFFFFF; font: 700 13px Montserrat, sans-serif">Export CSV</button>
+            <button type="button" class="tqb-btn" onClick="{{changePw}}" style="padding: 11px 16px; border: 1px solid #E2E8F0; border-radius: 12px; background: #FFFFFF; color: #0F205C; font: 700 13px Montserrat, sans-serif">Change password</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <nav aria-label="Main" style="display: {{L.bottomNav}}; flex-shrink: 0; gap: 4px; margin: 0 12px 14px; padding: 5px; border-radius: 999px; background: #0F205C; box-shadow: 0 14px 30px -14px rgba(8,17,51,.7)">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button type="button" class="tqb-tab" onClick="{{t.go}}" aria-current="{{t.cur}}" style="flex: 1; min-height: 46px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font: 700 12px Montserrat, sans-serif">{{t.label}}</button>
+    </sc-for>
+  </nav>
+
+  <sc-if value="{{s.toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: {{L.toastBottom}}; transform: translateX(-50%); padding: 12px 18px; border-radius: 12px; background: #0F205C; color: #FFFFFF; font-size: 13px; font-weight: 700; box-shadow: 0 16px 30px -14px rgba(8,17,51,.6); white-space: nowrap; animation: tqToast 260ms cubic-bezier(.2,.8,.2,1) both; z-index: 5">{{s.toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  state = {
+    view: 'generate', name: '', code: '', way: 'wa', ink: 'navy', shape: 'rounded', phase: 'idle', cur: '', flip: '', added: '', err: '', copied: false, toast: '', q: '',
+    paste: '', cName: '', cPhone: '', cPick: '',
+    partners: [
+      { code: 'P001', name: 'Sample Hotel', wa: 48, web: 12, active: true, ink: 'navy', shape: 'rounded' },
+      { code: 'P002', name: 'Sample Clinic', wa: 21, web: 6, active: true, ink: 'teal', shape: 'dots' },
+      { code: 'P003', name: 'Sample Agency', wa: 9, web: 3, active: false, ink: 'black', shape: 'square' }
+    ],
+    cases: [
+      { id: 'TM-0004', name: 'Sample Client 4', phone: '+382 00 000 004', partner: 'P001', source: 'Sofia', stage: 'Enquiry', date: '22 Nov' },
+      { id: 'TM-0003', name: 'Sample Client 3', phone: '+382 00 000 003', partner: 'P002', source: 'WhatsApp', stage: 'Booked', date: '20 Nov' },
+      { id: 'TM-0002', name: 'Sample Client 2', phone: '+382 00 000 002', partner: 'P001', source: 'WhatsApp', stage: 'Treated', date: '14 Nov' },
+      { id: 'TM-0001', name: 'Sample Client 1', phone: '+382 00 000 001', partner: '', source: 'Sofia', stage: 'Contacted', date: '11 Nov' }
+    ]
+  };
+  timers = [];
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  norm(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20); }
+  nextCode() {
+    let m = 0;
+    this.state.partners.forEach(p => { const x = /^P(\d+)$/.exec(p.code); if (x) m = Math.max(m, +x[1]); });
+    const n = m + 1;
+    return 'P' + (n < 10 ? '00' : n < 100 ? '0' : '') + n;
+  }
+  flash(t) { this.setState({ toast: t }); this.later(() => this.setState({ toast: '' }), 1900); }
+  rebuild() { this.setState({ phase: 'loading', copied: false }); this.later(() => this.setState({ phase: 'ready' }), 520); }
+  reflip() { const f = this.state.flip; if (!f) return; this.setState({ flip: '' }); this.later(() => this.setState({ flip: f }), 420); }
+  flipTo(code) { this.setState({ flip: '' }); this.later(() => this.setState({ flip: code }), 260); }
+  generate = () => {
+    const s = this.state, name = s.name.trim();
+    if (!name) { this.setState({ err: 'Write the partner name.' }); return; }
+    const typed = this.norm(s.code), P = s.partners;
+    const byName = P.find(p => p.name.toLowerCase() === name.toLowerCase());
+    let list = P, code, added = '';
+    if (byName && (!typed || typed === byName.code)) {
+      code = byName.code;
+      list = P.map(p => p.code === code ? Object.assign({}, p, { ink: s.ink, shape: s.shape }) : p);
+    } else {
+      code = typed || this.nextCode();
+      const used = P.find(p => p.code === code);
+      if (used) { this.setState({ err: code + ' is already used by ' + used.name + '.' }); return; }
+      list = [{ code, name, wa: 0, web: 0, active: true, ink: s.ink, shape: s.shape }].concat(P);
+      added = code;
+    }
+    this.setState({ err: '', partners: list, cur: code, code: code, added: '', phase: 'loading', copied: false });
+    this.later(() => this.setState({ phase: 'ready', added }), 950);
+  };
+  setWay(w) {
+    if (this.state.way === w) return;
+    this.setState({ way: w });
+    if (this.state.phase === 'ready') this.rebuild();
+    this.reflip();
+  }
+  setStyle(patch) {
+    const s = this.state;
+    const partners = s.cur ? s.partners.map(p => p.code === s.cur ? Object.assign({}, p, patch) : p) : s.partners;
+    this.setState(Object.assign({ partners }, patch));
+    if (s.phase === 'ready') this.rebuild();
+    if (s.flip && s.flip === s.cur) this.reflip();
+  }
+  qr(text, ink, shape, base) {
+    if (typeof qrcode !== 'function') return null;
+    const q = qrcode(0, 'H'); q.addData(text); q.make();
+    const n = q.getModuleCount(), c = (n - 1) / 2, k = Math.floor(n * 0.12), u = 100 / n;
+    const fin = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= n - 7) || (r >= n - 7 && col < 7);
+    const ds = shape === 'square' ? u * 1.03 : u * 0.86, off = (u - ds) / 2, dots = [];
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+      if (!q.isDark(r, col) || fin(r, col)) continue;
+      if (Math.abs(r - c) <= k && Math.abs(col - c) <= k) continue;
+      const d = Math.hypot(r - c, col - c);
+      dots.push({ x: (col * u + off).toFixed(3), y: (r * u + off).toFixed(3), delay: Math.round(base + 120 + d * 26 + ((r * 7 + col * 13) % 9) * 8) });
+    }
+    const inks = { navy: ['#0F205C', '#00797B'], teal: ['#00676A', '#0F205C'], black: ['#1C2229', '#1C2229'] };
+    const pair = inks[ink] || inks.navy, far = ((n - 7) * u).toFixed(3);
+    return { dots, ds: ds.toFixed(3), rad: shape === 'dots' ? '50%' : shape === 'square' ? '0' : '30%', ink: pair[0], eyeInk: pair[1], es: (7 * u).toFixed(3),
+      eyes: [{ x: 0, y: 0, delay: base + 60, delay2: base + 440 }, { x: far, y: 0, delay: base + 150, delay2: base + 520 }, { x: 0, y: far, delay: base + 240, delay2: base + 600 }],
+      lp: ((c - k) * u).toFixed(3), ls: ((2 * k + 1) * u).toFixed(3) };
+  }
+  ic() {
+    return {
+      qr: 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 19h2v2h-2zM15 19h.01M19 15h.01',
+      msg: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z',
+      globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+      x: 'M18 6L6 18M6 6l12 12',
+      cases: 'M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1zM8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5',
+      search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+      logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'
+    };
+  }
+  renderVals() {
+    const s = this.state, phone = this.props.device === 'phone', ic = this.ic();
+    const P = s.partners, next = this.nextCode(), typed = this.norm(s.code), web = s.way === 'web';
+    const nm = s.name.trim().toLowerCase();
+    const byName = nm ? P.find(p => p.name.toLowerCase() === nm) || null : null;
+    const usedBy = typed ? P.find(p => p.code === typed) : null;
+    const clash = !!(usedBy && (!byName || byName.code !== usedBy.code) && s.cur !== typed);
+    const cur = P.find(p => p.code === s.cur) || null;
+    const linkOf = (code) => 'tmasi.net/p/' + code + (web ? '/web' : '');
+    const path = cur ? linkOf(cur.code) : '';
+    const ready = s.phase === 'ready' && !!cur;
+    const busy = s.phase === 'loading';
+    const L = phone ? {
+      minH: '0', rootH: '844px', rootOverflow: 'hidden', headPad: '12px 16px', topNav: 'none', bottomNav: 'flex', mainOverflow: 'auto', mainPad: '16px 14px 20px', logoutText: 'none',
+      cardPad: '18px', creatorCols: 'minmax(0, 1fr)', creatorGap: '18px', fieldCols: 'minmax(0, 1fr)', wayCols: 'minmax(0, 1fr)', qrMax: '300px', phoneW: '240px', phoneH: '470px',
+      cardCols: 'minmax(0, 1fr)', kpiCols: 'repeat(2, minmax(0, 1fr))', ovCols: 'minmax(0, 1fr)', pasteCols: 'minmax(0, 1fr)', colW: '240px', toastBottom: '84px'
+    } : {
+      minH: '1000px', rootH: 'auto', rootOverflow: 'visible', headPad: '14px 32px', topNav: 'flex', bottomNav: 'none', mainOverflow: 'visible', mainPad: '30px 40px 48px', logoutText: 'inline',
+      cardPad: '26px', creatorCols: 'minmax(0, 1fr) 330px 262px', creatorGap: '26px', fieldCols: 'minmax(0, 1.4fr) minmax(0, 1fr)', wayCols: 'repeat(2, minmax(0, 1fr))', qrMax: '292px', phoneW: '250px', phoneH: '500px',
+      cardCols: 'repeat(auto-fill, minmax(270px, 1fr))', kpiCols: 'repeat(5, minmax(0, 1fr))', ovCols: 'minmax(0, 1.6fr) minmax(0, 1fr)', pasteCols: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto', colW: '200px', toastBottom: '28px'
+    };
+    const tabs = [['generate', 'Generate'], ['overview', 'Overview'], ['cases', 'Cases'], ['settings', 'Settings']].map(([id, label]) => ({
+      label, cur: s.view === id ? 'page' : 'false', go: () => this.setState({ view: id }), bg: s.view === id ? '#FFFFFF' : 'transparent', fg: s.view === id ? '#0F205C' : '#C9D3EA' }));
+    const way = (on) => ({ on, pill: on ? '#FFFFFF' : 'transparent', pillFg: on ? '#0F205C' : '#6B7683', shadow: on ? '0 1px 3px rgba(15,32,92,.18)' : 'none', miniBg: on ? '#FFFFFF' : 'transparent', miniFg: on ? '#0F205C' : '#54606E' });
+    const inks = [['navy', 'Navy', '#0F205C'], ['teal', 'Teal', '#00676A'], ['black', 'Black', '#1C2229']].map(([id, label, hex]) => ({ label, hex, on: s.ink === id, ring: s.ink === id ? '#9BD3D4' : '#FFFFFF', pick: () => this.setStyle({ ink: id }) }));
+    const shapes = [['rounded', 'Rounded'], ['dots', 'Dots'], ['square', 'Square']].map(([id, label]) => ({ label, on: s.shape === id, bg: s.shape === id ? '#FFFFFF' : 'transparent', fg: s.shape === id ? '#0F205C' : '#6B7683', shadow: s.shape === id ? '0 1px 3px rgba(15,32,92,.15)' : 'none', pick: () => this.setStyle({ shape: id }) }));
+    const caseOf = (code) => s.cases.filter(c => c.partner === code);
+    const flipCode = s.flip;
+    const q = s.q.trim().toLowerCase();
+    const shown = P.filter(p => !q || p.name.toLowerCase().indexOf(q) >= 0 || p.code.toLowerCase().indexOf(q) >= 0);
+    const cards = shown.map(p => {
+      const pc = caseOf(p.code), on = flipCode === p.code, pPath = linkOf(p.code);
+      return Object.assign({}, p, {
+        scans: p.wa + p.web, cases: pc.length, treated: pc.filter(c => c.stage === 'Treated').length, path: pPath,
+        status: p.active ? 'ACTIVE' : 'PAUSED', chipBg: p.active ? 'rgba(44,211,213,.18)' : 'rgba(255,255,255,.14)', chipFg: p.active ? '#9FF0F1' : '#E2E8F0',
+        bg: p.active ? '#0F205C' : '#3B4654',
+        rot: on ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        enter: s.added === p.code ? 'tqSlot 700ms cubic-bezier(.2,.8,.2,1) both' : 'none',
+        qr: on ? this.qr('https://' + pPath, p.ink, p.shape, 300) : null,
+        flip: () => this.flipTo(p.code), unflip: () => this.setState({ flip: '' }),
+        note: p.active ? 'Ready 🎉' : 'Paused', noteColor: p.active ? '#17663F' : '#8A5A00', toggleLabel: p.active ? 'Pause' : 'Resume',
+        toggle: () => { this.setState({ partners: this.state.partners.map(x => x.code === p.code ? Object.assign({}, x, { active: !x.active }) : x) }); this.flash(p.code + (p.active ? ' paused' : ' resumed')); },
+        copy: () => { try { navigator.clipboard && navigator.clipboard.writeText('https://' + pPath); } catch (e) {} this.flash('Copied · ' + pPath); },
+        png: () => this.flash('PNG downloaded · ' + pPath), svg: () => this.flash('SVG downloaded · ' + pPath)
+      });
+    });
+    const rank = P.map(p => { const pc = caseOf(p.code); return Object.assign({}, p, { scans: p.wa + p.web, cases: pc.length, treated: pc.filter(c => c.stage === 'Treated').length }); })
+      .sort((a, b) => b.cases - a.cases || b.scans - a.scans)
+      .map((r, i) => { const pct = r.scans ? Math.round(r.cases / r.scans * 1000) / 10 : 0; return Object.assign({}, r, { pos: i + 1, conv: pct + '%', convW: Math.min(100, pct * 8) }); });
+    const tWa = P.reduce((a, p) => a + p.wa, 0), tWeb = P.reduce((a, p) => a + p.web, 0);
+    const kpis = [
+      { label: 'WhatsApp scans', value: tWa, dot: '#0F205C' }, { label: 'Website scans', value: tWeb, dot: '#2CB5B7' },
+      { label: 'Sofia cases', value: s.cases.filter(c => c.source === 'Sofia').length, dot: '#007AB5' },
+      { label: 'Recorded cases', value: s.cases.length, dot: '#009A9C' }, { label: 'Treated', value: s.cases.filter(c => c.stage === 'Treated').length, dot: '#17663F' }
+    ].map((k, i) => Object.assign(k, { delay: i * 70 }));
+    const waS = [2, 4, 2, 5, 3, 5, 4, 6, 5, 3, 7, 5, 5, 8, 6, 5, 9, 7, 6, 9, 8, 7, 10, 8, 8, 9, 11, 9, 12, 10];
+    const webS = [1, 1, 0, 1, 1, 2, 1, 2, 1, 1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 3, 2, 2, 3, 3, 2, 3, 3, 3, 3, 3];
+    const tot = waS.map((v, i) => v + webS[i]), mx = Math.max.apply(null, tot);
+    const bars = tot.map((t, i) => ({ h: Math.round(t / mx * 100), wa: Math.round(waS[i] / t * 100), web: Math.max(0, Math.round(webS[i] / t * 100) - 3), delay: 200 + i * 18 }));
+    const feed = [
+      { title: 'Scan · P001', sub: 'iPhone · WhatsApp · 10 min ago', icon: ic.qr, bg: '#EEF1F8', fg: '#0F205C' },
+      { title: 'Sofia case · TM-0004', sub: 'P001 · Enquiry · 1 h ago', icon: ic.msg, bg: '#E8F6F6', fg: '#00676A' },
+      { title: 'Scan · P002', sub: 'Android · WhatsApp · 42 min ago', icon: ic.qr, bg: '#EEF1F8', fg: '#0F205C' },
+      { title: 'TM-0003 moved to Booked', sub: 'P002 · 2 days ago', icon: ic.cases, bg: '#FFF6E5', fg: '#8A5A00' },
+      { title: 'Scan · P001', sub: 'Android · website · 2 h ago', icon: ic.globe, bg: '#E8F0FA', fg: '#007AB5' }
+    ];
+    const m = /REF[\s:#-]*([A-Za-z0-9-]{2,20})/i.exec(s.paste);
+    const refCode = m ? this.norm(m[1]) : '';
+    const refP = refCode ? P.find(p => p.code === refCode) || null : null;
+    const noRef = !!s.paste.trim() && !refP;
+    const recent = [['10 min ago', 'P001', 'iPhone · WhatsApp'], ['42 min ago', 'P002', 'Android · WhatsApp'], ['2 h ago', 'P001', 'Android · website']]
+      .map(([t, code, dev], i) => ({ t, code, dev, on: s.cPick === code + i, border: s.cPick === code + i ? '#009A9C' : '#E2E8F0', bg: s.cPick === code + i ? '#F2FAFA' : '#FFFFFF', pick: () => this.setState({ cPick: code + i }) }));
+    const stages = ['Enquiry', 'Contacted', 'Quoted', 'Booked', 'Arrived', 'Treated', 'Closed'];
+    const rows = s.cases.map((c, i) => Object.assign({}, c, {
+      sel: 'tqb-st-' + i, partnerLabel: c.partner || 'Direct', pFg: c.partner ? '#00676A' : '#6B7683',
+      setStage: (e) => { const v = e.target.value; this.setState({ cases: this.state.cases.map(x => x.id === c.id ? Object.assign({}, x, { stage: v }) : x) }); this.flash(c.id + ' moved to ' + v); }
+    }));
+    const columns = stages.map(st => { const items = rows.filter(r => r.stage === st); return { name: st, items, count: items.length }; });
+    let hint = 'Leave empty for the next code (' + next + ')', hintColor = '#54606E', hintRole = 'note';
+    if (byName) { hint = 'Already a partner: ' + byName.code; hintColor = '#007A7C'; }
+    if (clash) { hint = typed + ' is already used by ' + usedBy.name + '.'; hintColor = '#B42318'; hintRole = 'alert'; }
+    if (s.err) { hint = s.err; hintColor = '#B42318'; hintRole = 'alert'; }
+    return {
+      bars, feed, goNew: () => this.setState({ view: 'generate' }),
+      s, L, ic, tabs, next, cur, path, cards, busy, notBusy: !busy, kpis, rank, refP, noRef, recent, stages, columns, hint, hintColor, hintRole, inks, shapes,
+      qr: ready ? this.qr('https://' + path, s.ink, s.shape, 0) : null,
+      curCode: cur ? cur.code : '',
+      codeShown: (cur && s.phase !== 'idle') ? cur.code + (web ? '/web' : '') : (typed || next),
+      stageTitle: cur ? cur.name : 'Preview',
+      pv: { idle: s.phase === 'idle' || !cur, loading: busy, ready, wa: ready && !web, web: ready && web },
+      seeLine: web ? 'Scan, counted, tmasi.net opens. Sofia remembers ' + (cur ? cur.code : 'the code') + ' for 90 days.' : 'Scan, counted, WhatsApp opens with the code ready to send.',
+      cardCount: P.length,
+      nameBorder: s.err && !s.name.trim() ? '#D92D20' : '#E2E8F0', codeBorder: clash ? '#D92D20' : '#E2E8F0',
+      wayWa: way(!web), wayWeb: way(web),
+      v: { generate: s.view === 'generate', overview: s.view === 'overview', cases: s.view === 'cases', settings: s.view === 'settings' },
+      copyLabel: s.copied ? 'Copied' : 'Copy link', copyBg: s.copied ? '#17663F' : '#0F205C',
+      onName: (e) => this.setState({ name: e.target.value, err: '' }),
+      onCode: (e) => this.setState({ code: this.norm(e.target.value), err: '' }),
+      onPaste: (e) => this.setState({ paste: e.target.value, cPick: '' }),
+      onCName: (e) => this.setState({ cName: e.target.value }),
+      onCPhone: (e) => this.setState({ cPhone: e.target.value }),
+      onQ: (e) => this.setState({ q: e.target.value }),
+      logout: () => this.flash('Log out'),
+      pickWa: () => this.setWay('wa'), pickWeb: () => this.setWay('web'),
+      generate: this.generate,
+      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText('https://' + path); } catch (e) {} this.setState({ copied: true }); this.later(() => this.setState({ copied: false }), 1800); },
+      dlPng: () => this.flash('PNG downloaded · ' + path),
+      dlSvg: () => this.flash('SVG downloaded · ' + path),
+      exportCsv: () => this.flash('CSV downloaded'),
+      changePw: () => this.flash('Password form opens here'),
+      saveCase: () => {
+        const st = this.state;
+        if (!st.cName.trim()) { this.flash('Write the client name.'); return; }
+        const partner = refP ? refP.code : (st.cPick ? st.cPick.slice(0, 4) : '');
+        const id = 'TM-' + String(st.cases.length + 1).padStart(4, '0');
+        this.setState({ cases: [{ id, name: st.cName.trim(), phone: st.cPhone.trim(), partner, source: 'WhatsApp', stage: 'Enquiry', date: 'Today' }].concat(st.cases), paste: '', cName: '', cPhone: '', cPick: '' });
+        this.flash('Case ' + id + ' saved');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

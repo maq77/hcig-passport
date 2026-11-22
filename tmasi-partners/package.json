@@ -1,0 +1,35 @@
+{
+  "name": "tmasi-partners",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TMASI Partner QR Maker (spec 018): partner QR codes, smart links, scans and cases. Admin app + PHP API for tmasi.net.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3018 --strictPort",
+    "api": "node scripts/api.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3018",
+    "test": "vitest run",
+    "test:php": "node scripts/php.mjs tests/php/run.php",
+    "test:e2e": "playwright test",
+    "set-password": "node scripts/php.mjs server/tools/set-password.php"
+  },
+  "dependencies": {
+    "framer-motion": "^13.4.4",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "1.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

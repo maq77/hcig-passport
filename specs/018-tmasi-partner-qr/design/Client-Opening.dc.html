@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening WhatsApp · TMASI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.tqo-btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease;cursor:pointer}
+.tqo-btn:active{transform:scale(.97)}
+.tqo-btn:focus-visible{outline:3px solid rgba(0,154,156,.55);outline-offset:3px}
+@keyframes tqoRing{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes tqoIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes tqoDot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@keyframes tqoBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes tqoNudge{0%{box-shadow:0 0 0 0 rgba(0,128,105,.45)}100%{box-shadow:0 0 0 16px rgba(0,128,105,0)}}
+@keyframes tqoSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: 28px 28px 32px; background: #FFFFFF; color: #1C2229; font-family: Montserrat, system-ui, sans-serif; overflow: hidden">
+  <img src="/_blob/11267bcf90ae4d1e9c033708272d0563" alt="TMASI" style="height: 40px; width: auto; animation: tqoIn 500ms cubic-bezier(.2,.8,.2,1) both">
+
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; width: 100%">
+    <div style="position: relative; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #009A9C; animation: tqoRing 2s ease-out infinite"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #009A9C; animation: tqoRing 2s ease-out 1s infinite"></span>
+      <span style="width: 112px; height: 112px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 18px 40px -18px rgba(15,32,92,.45), inset 0 0 0 1px #E2E8F0; display: flex; align-items: center; justify-content: center">
+        <img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 70px; width: auto">
+      </span>
+    </div>
+    <div style="text-align: center; animation: tqoIn 500ms cubic-bezier(.2,.8,.2,1) 150ms both">
+      <h1 role="status" style="margin: 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: .03em; color: #0F205C; line-height: 1">Opening WhatsApp<span aria-hidden="true" style="animation: tqoDot 1.2s infinite">.</span><span aria-hidden="true" style="animation: tqoDot 1.2s .2s infinite">.</span><span aria-hidden="true" style="animation: tqoDot 1.2s .4s infinite">.</span></h1>
+      <div aria-hidden="true" style="width: 180px; height: 4px; margin: 18px auto 0; border-radius: 4px; background: #E8F6F6; overflow: hidden"><span style="display: block; height: 100%; background: #009A9C; transform-origin: left; animation: tqoBar 2.2s cubic-bezier(.4,0,.2,1) both"></span></div>
+    </div>
+  </div>
+
+  <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: tqoIn 500ms cubic-bezier(.2,.8,.2,1) 600ms both">
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #54606E; text-align: center">If WhatsApp did not open, tap the button.</p>
+    <a href="#" onClick="{{tap}}" class="tqo-btn" style="box-sizing: border-box; width: 100%; height: 56px; border-radius: 16px; background: #008069; color: #FFFFFF; font: 700 16px Montserrat, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; animation: {{nudge}}">
+      <sc-if value="{{tapped}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #FFFFFF; animation: tqoSpin .8s linear infinite"></span></sc-if>
+      <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg></sc-if>
+      Open WhatsApp
+    </a>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 600; color: #6B7683">tmasi.net</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { nudge: false, tapped: false };
+  timers = [];
+  componentDidMount() { this.timers.push(setTimeout(() => this.setState({ nudge: true }), 2300)); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  renderVals() {
+    const s = this.state;
+    return {
+      tapped: s.tapped, idle: !s.tapped,
+      nudge: s.nudge && !s.tapped ? 'tqoNudge 1.4s ease-out infinite' : 'none',
+      tap: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ tapped: true }); this.timers.push(setTimeout(() => this.setState({ tapped: false, nudge: false }), 1600)); }
+    };
+  }
+}
+</script>
+</body>
+</html>

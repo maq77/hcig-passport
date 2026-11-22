@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner QR · Print kit</title>
+<script src="./support.js"></script>
+<script src="/_blob/65ad00ffe9ef544839a792c5095bf75e"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.tqp-btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s ease;cursor:pointer}
+.tqp-btn:hover{transform:translateY(-1px)}
+.tqp-btn:focus-visible{outline:3px solid rgba(0,154,156,.55);outline-offset:2px}
+@keyframes tqpIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes tqpToast{0%{opacity:0;transform:translate(-50%,10px)}100%{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms !important;animation-delay:0ms !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1320px; height: 700px; box-sizing: border-box; padding: 28px 36px; background: #E9ECEF; font-family: Montserrat, system-ui, sans-serif; color: #1C2229; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+    <div role="group" aria-label="Partner" style="display: flex; padding: 4px; background: #FFFFFF; border-radius: 999px">
+      <sc-for list="{{partners}}" as="p" hint-placeholder-count="3">
+        <button type="button" class="tqp-btn" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="padding: 8px 14px; border: 0; border-radius: 999px; background: {{p.bg}}; color: {{p.fg}}; font: 700 12px Montserrat, sans-serif">{{p.code}} · {{p.name}}</button>
+      </sc-for>
+    </div>
+    <div role="group" aria-label="Opens" style="display: flex; padding: 4px; background: #FFFFFF; border-radius: 999px">
+      <button type="button" class="tqp-btn" aria-pressed="{{wa.on}}" onClick="{{pickWa}}" style="padding: 8px 14px; border: 0; border-radius: 999px; background: {{wa.bg}}; color: {{wa.fg}}; font: 700 12px Montserrat, sans-serif">WhatsApp</button>
+      <button type="button" class="tqp-btn" aria-pressed="{{web.on}}" onClick="{{pickWeb}}" style="padding: 8px 14px; border: 0; border-radius: 999px; background: {{web.bg}}; color: {{web.fg}}; font: 700 12px Montserrat, sans-serif">Website</button>
+    </div>
+    <span style="font-size: 13px; font-weight: 700; color: #54606E">{{path}}</span>
+    <button type="button" class="tqp-btn" onClick="{{print}}" style="margin-left: auto; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: 12px; background: #0F205C; color: #FFFFFF; font: 700 13px Montserrat, sans-serif">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"></path></svg>Print PDF
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: flex-start; justify-content: center; gap: 48px; margin-top: 30px">
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; animation: tqpIn 500ms cubic-bezier(.2,.8,.2,1) both">
+      <div style="width: 397px; height: 559px; box-sizing: border-box; background: #FFFFFF; border-radius: 10px; box-shadow: 0 30px 50px -30px rgba(8,17,51,.5); display: flex; flex-direction: column; align-items: center; overflow: hidden">
+        <img src="/_blob/11267bcf90ae4d1e9c033708272d0563" alt="TMASI" style="height: 64px; width: auto; margin-top: 30px">
+        <p style="margin: 22px 24px 0; font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 32px; line-height: 1.02; letter-spacing: .02em; color: #0F205C; text-align: center">Scan to message TMASI on WhatsApp</p>
+        <div style="position: relative; width: 228px; height: 228px; margin-top: 26px">
+          <div role="img" aria-label="QR code for {{path}}" style="position: absolute; inset: 0">
+            <sc-for list="{{qr.dots}}" as="d" hint-placeholder-count="0"><div style="position: absolute; left: {{d.x}}%; top: {{d.y}}%; width: {{qr.ds}}%; height: {{qr.ds}}%; border-radius: 30%; background: #0F205C"></div></sc-for>
+            <sc-for list="{{qr.eyes}}" as="e" hint-placeholder-count="3"><div style="position: absolute; left: {{e.x}}%; top: {{e.y}}%; width: {{qr.es}}%; height: {{qr.es}}%"><div style="position: absolute; inset: 0; background: #0F205C"></div><div style="position: absolute; inset: 14.2857%; background: #FFFFFF"></div><div style="position: absolute; inset: 28.5714%; background: #00797B"></div></div></sc-for>
+            <div style="position: absolute; left: {{qr.lp}}%; top: {{qr.lp}}%; width: {{qr.ls}}%; height: {{qr.ls}}%; box-sizing: border-box; padding: 1.2%; background: #FFFFFF; border-radius: 24%; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 86%; width: auto"></div>
+          </div>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .1em; color: #00676A">REF: {{code}}</p>
+        <p style="margin: 2px 0 0; font-size: 12px; font-weight: 600; color: #54606E">{{name}}</p>
+        <div style="margin-top: auto; align-self: stretch; padding: 14px; background: #0F205C; color: #FFFFFF; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: .04em">+382 68 939 565</div>
+      </div>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; color: #54606E">Table card · A6</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; animation: tqpIn 500ms cubic-bezier(.2,.8,.2,1) 120ms both">
+        <div style="width: 250px; height: 250px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 24px 40px -26px rgba(8,17,51,.5), inset 0 0 0 8px #0F205C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+          <div style="position: relative; width: 138px; height: 138px">
+            <div role="img" aria-label="QR code for {{path}}" style="position: absolute; inset: 0">
+              <sc-for list="{{qr.dots}}" as="d" hint-placeholder-count="0"><div style="position: absolute; left: {{d.x}}%; top: {{d.y}}%; width: {{qr.ds}}%; height: {{qr.ds}}%; border-radius: 30%; background: #0F205C"></div></sc-for>
+              <sc-for list="{{qr.eyes}}" as="e" hint-placeholder-count="3"><div style="position: absolute; left: {{e.x}}%; top: {{e.y}}%; width: {{qr.es}}%; height: {{qr.es}}%"><div style="position: absolute; inset: 0; background: #0F205C"></div><div style="position: absolute; inset: 14.2857%; background: #FFFFFF"></div><div style="position: absolute; inset: 28.5714%; background: #00797B"></div></div></sc-for>
+              <div style="position: absolute; left: {{qr.lp}}%; top: {{qr.lp}}%; width: {{qr.ls}}%; height: {{qr.ls}}%; box-sizing: border-box; padding: 1.2%; background: #FFFFFF; border-radius: 24%; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 86%; width: auto"></div>
+            </div>
+          </div>
+          <span style="font-family: 'Bebas Neue', Montserrat, sans-serif; font-size: 24px; letter-spacing: .08em; color: #0F205C; line-height: 1">TMASI · {{code}}</span>
+        </div>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; color: #54606E">Sticker · 60 mm</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; animation: tqpIn 500ms cubic-bezier(.2,.8,.2,1) 240ms both">
+        <div style="width: 420px; height: 240px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; box-shadow: 0 24px 40px -26px rgba(8,17,51,.5); display: flex; overflow: hidden">
+          <div style="flex: 1; padding: 24px; display: flex; flex-direction: column">
+            <img src="/_blob/11267bcf90ae4d1e9c033708272d0563" alt="TMASI" style="height: 46px; width: auto; align-self: flex-start">
+            <span aria-hidden="true" style="width: 36px; height: 4px; margin-top: 14px; border-radius: 4px; background: #009A9C"></span>
+            <p style="margin: auto 0 0; font-size: 14px; font-weight: 700; color: #0F205C">{{name}}</p>
+            <p style="margin: 4px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #00676A">REF: {{code}}</p>
+            <p style="margin: 10px 0 0; font-size: 12px; font-weight: 600; color: #54606E">+382 68 939 565</p>
+          </div>
+          <div style="width: 200px; display: flex; align-items: center; justify-content: center; background: #F4F7FA">
+            <div style="position: relative; width: 148px; height: 148px; padding: 12px; background: #FFFFFF; border-radius: 14px; box-sizing: content-box">
+              <div role="img" aria-label="QR code for {{path}}" style="position: absolute; inset: 12px">
+                <sc-for list="{{qr.dots}}" as="d" hint-placeholder-count="0"><div style="position: absolute; left: {{d.x}}%; top: {{d.y}}%; width: {{qr.ds}}%; height: {{qr.ds}}%; border-radius: 30%; background: #0F205C"></div></sc-for>
+                <sc-for list="{{qr.eyes}}" as="e" hint-placeholder-count="3"><div style="position: absolute; left: {{e.x}}%; top: {{e.y}}%; width: {{qr.es}}%; height: {{qr.es}}%"><div style="position: absolute; inset: 0; background: #0F205C"></div><div style="position: absolute; inset: 14.2857%; background: #FFFFFF"></div><div style="position: absolute; inset: 28.5714%; background: #00797B"></div></div></sc-for>
+                <div style="position: absolute; left: {{qr.lp}}%; top: {{qr.lp}}%; width: {{qr.ls}}%; height: {{qr.ls}}%; box-sizing: border-box; padding: 1.2%; background: #FFFFFF; border-radius: 24%; display: flex; align-items: center; justify-content: center"><img src="/_blob/ff1c04b3df313ef6388dcfc6f1b5a95b" alt="" style="height: 86%; width: auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; color: #54606E">Business card · 85 x 55 mm</p>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 12px 18px; border-radius: 12px; background: #0F205C; color: #FFFFFF; font-size: 13px; font-weight: 700; white-space: nowrap; animation: tqpToast 260ms cubic-bezier(.2,.8,.2,1) both">{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":700}}'>
+class Component extends DCLogic {
+  state = { code: 'P001', way: 'wa', toast: '' };
+  timers = [];
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  qr(text) {
+    if (typeof qrcode !== 'function') return { dots: [], eyes: [] };
+    const q = qrcode(0, 'H'); q.addData(text); q.make();
+    const n = q.getModuleCount(), c = (n - 1) / 2, k = Math.floor(n * 0.12), u = 100 / n;
+    const fin = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= n - 7) || (r >= n - 7 && col < 7);
+    const ds = u * 0.88, off = (u - ds) / 2, dots = [];
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+      if (!q.isDark(r, col) || fin(r, col)) continue;
+      if (Math.abs(r - c) <= k && Math.abs(col - c) <= k) continue;
+      dots.push({ x: (col * u + off).toFixed(3), y: (r * u + off).toFixed(3) });
+    }
+    const far = ((n - 7) * u).toFixed(3);
+    return { dots, ds: ds.toFixed(3), es: (7 * u).toFixed(3), eyes: [{ x: 0, y: 0 }, { x: far, y: 0 }, { x: 0, y: far }], lp: ((c - k) * u).toFixed(3), ls: ((2 * k + 1) * u).toFixed(3) };
+  }
+  renderVals() {
+    const s = this.state;
+    const list = [['P001', 'Sample Hotel'], ['P002', 'Sample Clinic'], ['P003', 'Sample Agency']];
+    const cur = list.find(x => x[0] === s.code) || list[0];
+    const path = 'tmasi.net/p/' + cur[0] + (s.way === 'web' ? '/web' : '');
+    const tone = (on) => ({ on, bg: on ? '#0F205C' : 'transparent', fg: on ? '#FFFFFF' : '#54606E' });
+    return {
+      code: cur[0], name: cur[1], path, qr: this.qr('https://' + path), toast: s.toast,
+      partners: list.map(([code, name]) => Object.assign({ code, name, pick: () => this.setState({ code }) }, tone(s.code === code))),
+      wa: tone(s.way === 'wa'), web: tone(s.way === 'web'),
+      pickWa: () => this.setState({ way: 'wa' }), pickWeb: () => this.setState({ way: 'web' }),
+      print: () => { this.setState({ toast: 'PDF ready · ' + path }); this.timers.push(setTimeout(() => this.setState({ toast: '' }), 1900)); }
+    };
+  }
+}
+</script>
+</body>
+</html>
