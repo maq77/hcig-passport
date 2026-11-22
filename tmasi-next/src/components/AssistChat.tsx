@@ -16,6 +16,7 @@ import {
   type Answers,
   type Fields,
 } from "@/content/assist";
+import { readRef } from "@/lib/partnerRef";
 
 // TMASI chatbot (replaces the Jotform agent): canvas board "Chatbot C. Side drawer", approved 2026-11-12.
 // Launcher with greeting bubble, scrim, and a side drawer (full screen sheet on phones) that asks the intake
@@ -84,6 +85,9 @@ function Chevron() {
 
 export default function AssistChat() {
   const [s, setS] = useState<State>(fresh);
+  // Partner code from the tm_ref cookie (spec 018). Read after mount so the static HTML stays identical.
+  const [partnerRef, setPartnerRef] = useState("");
+  useEffect(() => { setPartnerRef(readRef()); }, [s.open]);
   const listId = useId();
   const launcherRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -190,7 +194,7 @@ export default function AssistChat() {
   const total = s.a.ins === "Yes" ? 7 : 6;
   const answered = Math.min(s.hist.length, total);
   const stepNo = step.t === "consent" ? T.lastStep : T.questionOf(Math.min(answered + 1, total), total);
-  const msg = buildMessage(s.a, s.f);
+  const msg = buildMessage(s.a, s.f, partnerRef);
   const waUrl = "https://api.whatsapp.com/send/?phone=" + WA_PHONE + "&text=" + encodeURIComponent(msg) + "&type=phone_number&app_absent=0";
 
   // Each new question slides into view at the bottom of the timeline, and its first field takes the focus, so the
@@ -249,6 +253,8 @@ export default function AssistChat() {
       // Marks a chat request: the live send.php mails these to marketing@healthcareig.com, marketing.hcig@gmail.com,
       // adriatic@tmasi.net and operation@tmasi.net (his picks, 2026-11-12; operation@ singular since 2026-11-18).
       body.append("assist", "1");
+      // Spec 018: the partner code, so send.php can record the case for that partner (the msg also carries "REF: ...").
+      if (partnerRef) body.append("ref", partnerRef);
       // keepalive: the email request still completes while the phone switches to the WhatsApp app.
       if (ENDPOINT.startsWith("/")) {
         const res = await fetch(ENDPOINT, { method: "POST", body, keepalive: true });

@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { bebas, bigNoodle, montserrat } from "@/app/fonts";
 import { BASE_PATH } from "@/lib/asset";
 import AssistChat from "@/components/AssistChat";
+import PartnerRef from "@/components/site/PartnerRef";
 
 // The live tmasi.net tags, copied at go-live (his pick, 2026-10-16): GTM-PN6F2FFK, Google tags G-905JHCMETP and
 // GT-MJKDN68P (one gtag.js load for both; the old site loaded it twice) and Yandex Metrica 110788743 with the same
@@ -42,6 +43,7 @@ export default function RootHtml({ lang, children }: { lang: string; children: R
         <SmoothScroll>{children}</SmoothScroll>
         {/* The TMASI assistance chat (Sofia, bottom right). Replaced the Jotform agent on 2026-11-12, his ask. */}
         <AssistChat />
+        <PartnerRef />
       </body>
     </html>
   );

@@ -99,10 +99,11 @@ export function priorities(a: Answers, f: Pick<Fields, "ptype">): string[] {
   return pri;
 }
 
-/** The board's buildMsg, unchanged in output. */
-export function buildMessage(a: Answers, f: Fields): string {
+/** The board's buildMsg, unchanged in output. With a partner code (spec 018) the second line is "REF: P001". */
+export function buildMessage(a: Answers, f: Fields, ref = ""): string {
   const pri = priorities(a, f);
   const L: string[] = ["TMASI MEDICAL ASSISTANCE REQUEST"];
+  if (ref) L.push("REF: " + ref.toUpperCase());
   if (pri.length) L.push("PRIORITY: " + pri.join(" + "));
   L.push("", "Who needs medical assistance: " + (a.who || ""), "Patient full name: " + f.name.trim(), "Location: " + f.city.trim() + ", " + f.country.trim(), f.ptype + ": " + f.place.trim(), "Assistance needed: " + (a.kind || ""), "Travel / medical insurance: " + (a.ins || ""));
   if (a.ins === "Yes") {
