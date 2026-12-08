@@ -30,6 +30,15 @@ function mp_default_settings(): array {
     return array(
         'admin_user'         => 'admin',
         'admin_hash'         => '',
+
+        /* Private owner (super-admin) login. Set ONLY from the command line,
+           by tools/set-owner.php, never from any web page, so it cannot be
+           discovered, edited or removed through the dashboard interface. Blank
+           means not set up yet. The normal settings form (index.php) saves a
+           fixed whitelist that does not include these keys, so the day-to-day
+           admin can neither see nor overwrite them. */
+        'owner_user'         => '',
+        'owner_hash'         => '',
         'site_url'           => 'https://www.medparkhospitals.com',
         'brand_name'         => 'MedPark Health Group',
 
@@ -555,16 +564,36 @@ function mp_require_login(): void {
 }
 
 function mp_login(string $user, string $pass): bool {
-    /* Constant work whether or not the user matches, so timing says nothing. */
-    $hash = mp_get('admin_hash');
-    $userOk = hash_equals(mp_get('admin_user'), $user);
-    $passOk = $hash !== '' && password_verify($pass, $hash);
-    if (!$userOk || !$passOk) return false;
+    /* Two logins may exist: the day-to-day admin, and a private owner
+       (super-admin) set only from the command line (tools/set-owner.php).
+       Each password_verify runs whatever the username, so timing says nothing
+       about which account was tried. The owner takes precedence if both match. */
+    $adminHash = mp_get('admin_hash');
+    $ownerHash = mp_get('owner_hash');
+
+    $adminOk = hash_equals(mp_get('admin_user'), $user)
+             && $adminHash !== '' && password_verify($pass, $adminHash);
+    $ownerOk = $ownerHash !== '' && hash_equals(mp_get('owner_user'), $user)
+             && password_verify($pass, $ownerHash);
+
+    if (!$adminOk && !$ownerOk) return false;
+
     mp_session_start();
     session_regenerate_id(true);
-    $_SESSION['mp_ok'] = true;
+    $_SESSION['mp_ok']   = true;
     $_SESSION['mp_user'] = $user;
+    $_SESSION['mp_role'] = $ownerOk ? 'owner' : 'admin';
     return true;
+}
+
+/* Role of the signed-in user: 'owner' (super-admin) or 'admin'. */
+function mp_role(): string { mp_session_start(); return (string)($_SESSION['mp_role'] ?? ''); }
+function mp_is_owner(): bool { return mp_is_logged_in() && mp_role() === 'owner'; }
+
+/* Gate for owner-only actions (e.g. rollback). Sends non-owners away. */
+function mp_require_owner(): void {
+    mp_require_login();
+    if (!mp_is_owner()) { http_response_code(403); exit('Forbidden'); }
 }
 
 function mp_csrf(): string {
